@@ -61,7 +61,7 @@ sudo nano /etc/systemd/system/auto_sound.service
 
 2. 내용 작성
 루트 권한으로 실행 & 워크스페이스 지정(경로 주의)
-TTYPath=/dev/tty1 → 라즈베리파이 부팅 후 직접 연결된 키보드 입력 받을 수 있음
+- TTYPath=/dev/tty1 → 라즈베리파이 부팅 후 직접 연결된 키보드 입력 받을 수 있음
 ```bash
 [Unit]
 Description=Auto Sound Player Script
