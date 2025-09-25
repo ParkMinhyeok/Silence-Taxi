@@ -52,3 +52,41 @@ sudo python sound_key_test.py
 - 2 → key2.mp3 재생
 - 3 → key3.mp3 재생
 - ESC → 종료
+
+## AutoStart (systemd + TTY)
+1. 서비스 파일 생성
+```bash
+sudo nano /etc/systemd/system/auto_sound.service
+```
+
+2. 내용 작성
+루트 권한으로 실행 & 워크스페이스 지정(경로 주의)
+TTYPath=/dev/tty1 → 라즈베리파이 부팅 후 직접 연결된 키보드 입력 받을 수 있음
+```bash
+[Unit]
+Description=Auto Sound Player Script
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/python3 /home/sih-sch/Silence-Taxi/auto_sound.py
+WorkingDirectory=/home/sih-sch/Silence-Taxi
+StandardOutput=inherit
+StandardError=inherit
+Restart=always
+User=root
+
+[Install]
+WantedBy=multi-user.target
+```
+
+3. 등록 및 실행
+```bash
+sudo systemctl daemon-reload
+sudo systemctl enable auto_sound.service
+sudo systemctl start auto_sound.service
+```
+
+4. 상태 확인
+```bash
+systemctl status auto_sound.service
+```
